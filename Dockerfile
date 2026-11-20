@@ -14,9 +14,9 @@ RUN --mount=from=ghcr.io/astral-sh/uv:0.13,source=/uv,target=/bin/uv \
         --link-mode=copy                                             \
         --compile-bytecode
 
-RUN addgroup -S app && adduser -S app -G app
+RUN addgroup -S -g 10001 app && adduser -S -u 10001 -G app app
 
-USER app
+USER 10001:10001
 
 WORKDIR /app
 

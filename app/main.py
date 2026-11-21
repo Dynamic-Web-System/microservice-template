@@ -3,7 +3,11 @@ from __future__ import annotations
 from fastapi import FastAPI
 
 
-app = FastAPI()
+app = FastAPI(
+    debug=__debug__,
+    openapi_url='/openapi.json' if __debug__ else None,
+    redoc_url=None,
+)
 
 
 @app.get('/')
